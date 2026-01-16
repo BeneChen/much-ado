@@ -296,6 +296,7 @@ def eval(config: Config, envs, dataset, agent, logger, num_steps=1):
     }
 
     for i in range(config.log.eval_episodes // config.task.num_envs):
+        print("YYYYYYYY",config.task.num_envs)
         ep_reward = [0.0] * config.task.num_envs
         obs, _ = envs.reset()
         t = 0

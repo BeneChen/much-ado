@@ -19,6 +19,20 @@ from omegaconf import OmegaConf
 from mip.config import Config
 from mip.env_utils import VideoRecordingWrapper
 
+import numpy as np
+class NumpyEncoder(json.JSONEncoder):
+    """自定义 JSON 编码器，处理 NumPy 数据类型"""
+    def default(self, obj):
+        if isinstance(obj, np.integer):
+            return int(obj)
+        if isinstance(obj, np.floating):
+            return float(obj)
+        elif isinstance(obj, np.ndarray):
+            return obj.tolist()
+        elif isinstance(obj, np.bool_):
+            return bool(obj)
+        return super().default(obj)
+
 
 def make_dir(dir_path):
     """Create directory if it does not already exist."""
@@ -101,7 +115,8 @@ class Logger:
 
         # Write to metrics file
         with (self._log_dir / "metrics.jsonl").open("a") as f:
-            f.write(json.dumps(json_safe_dict) + "\n")
+            print("XXXXXXXX",json_safe_dict)
+            f.write(json.dumps(json_safe_dict,cls=NumpyEncoder) + "\n")
 
         # Prepare wandb logging dict with category prefix
         _d = {}
