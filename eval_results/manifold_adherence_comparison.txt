@@ -1,0 +1,46 @@
+Manifold Adherence Evaluation (Section 5.1)
+================================================================================
+
+Config: tool_hang
+Num trajectories: 1000
+Num OOD states: 10000
+k (kNN): 10
+Noise scale: 0.1
+Num steps: 1
+
+MIP Results:
+  off_manifold_norm_mean: 0.064392
+  off_manifold_norm_std: 0.128317
+  off_manifold_norm_median: 0.000000
+  off_manifold_norm_rel_mean: 0.065374
+  off_manifold_norm_rel_std: 0.130672
+  off_manifold_energy_mean: 0.021349
+  off_manifold_energy_std: 0.066975
+  num_evaluated: 10000.000000
+
+Flow Results:
+  off_manifold_norm_mean: 0.085002
+  off_manifold_norm_std: 0.165381
+  off_manifold_norm_median: 0.000000
+  off_manifold_norm_rel_mean: 0.061353
+  off_manifold_norm_rel_std: 0.123531
+  off_manifold_energy_mean: 0.019024
+  off_manifold_energy_std: 0.059940
+  num_evaluated: 10000.000000
+
+Comparison:
+off_manifold_norm_mean:
+  MIP:   0.064392
+  Flow:  0.085002
+  Diff:  -0.020610 (-24.25%)
+
+off_manifold_norm_rel_mean:
+  MIP:   0.065374
+  Flow:  0.061353
+  Diff:  0.004021 (+6.55%)
+
+off_manifold_energy_mean:
+  MIP:   0.021349
+  Flow:  0.019024
+  Diff:  0.002325 (+12.22%)
+

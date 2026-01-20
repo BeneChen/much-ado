@@ -1,0 +1,54 @@
+{
+  "config": {
+    "env_name": "tool_hang",
+    "num_trajectories": 1000,
+    "num_ood": 10000,
+    "k": 10,
+    "noise_scale": 0.1,
+    "num_steps": 1,
+    "seed": 42
+  },
+  "mip": {
+    "off_manifold_norm_mean": 0.0643920840529958,
+    "off_manifold_norm_std": 0.12831680848726154,
+    "off_manifold_norm_median": 1.0016168516813195e-07,
+    "off_manifold_norm_rel_mean": 0.0653742958522137,
+    "off_manifold_norm_rel_std": 0.13067175762552719,
+    "off_manifold_energy_mean": 0.021348906799134766,
+    "off_manifold_energy_std": 0.06697537929521866,
+    "num_evaluated": 10000
+  },
+  "flow": {
+    "off_manifold_norm_mean": 0.08500209536920644,
+    "off_manifold_norm_std": 0.16538133179603426,
+    "off_manifold_norm_median": 1.429269218533591e-07,
+    "off_manifold_norm_rel_mean": 0.06135338532541166,
+    "off_manifold_norm_rel_std": 0.12353142362446393,
+    "off_manifold_energy_mean": 0.019024250513592706,
+    "off_manifold_energy_std": 0.059939638993547616,
+    "num_evaluated": 10000
+  },
+  "comparison": {
+    "off_manifold_norm_mean": {
+      "mip": 0.0643920840529958,
+      "flow": 0.08500209536920644,
+      "diff": -0.02061001131621064,
+      "pct_diff": -24.246474427119818,
+      "winner": "MIP"
+    },
+    "off_manifold_norm_rel_mean": {
+      "mip": 0.0653742958522137,
+      "flow": 0.06135338532541166,
+      "diff": 0.004020910526802042,
+      "pct_diff": 6.553689752367488,
+      "winner": "Flow"
+    },
+    "off_manifold_energy_mean": {
+      "mip": 0.021348906799134766,
+      "flow": 0.019024250513592706,
+      "diff": 0.00232465628554206,
+      "pct_diff": 12.219436891251553,
+      "winner": "Flow"
+    }
+  }
+}
