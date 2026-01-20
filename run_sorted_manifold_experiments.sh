@@ -43,20 +43,20 @@ python eval_manifold_success_sorted.py \
     --output_dir ${OUTPUT_BASE}/tool_hang_ph_image_chitransformer
 echo ""
 
-# Experiment 3: tool_hang_ph_image with chiunet
-echo "Experiment 3: tool_hang_ph_image (chiunet)"
-echo "---------------------------------------------------"
-python eval_manifold_success_sorted.py \
-    hydra/job_logging=disabled \
-    --config-name main \
-    task=tool_hang_ph_image \
-    network=chiunet \
-    -- \
-    --mip_model_path ${CHECKPOINT_DIR}/tool_hang_ph_image_mip_chiunet_256_seed0_success60.pt \
-    --flow_model_path ${CHECKPOINT_DIR}/tool_hang_ph_image_flow_chiunet_256_seed0_success41.pt \
-    ${COMMON_ARGS} \
-    --output_dir ${OUTPUT_BASE}/tool_hang_ph_image_chiunet
-echo ""
+# # Experiment 3: tool_hang_ph_image with chiunet
+# echo "Experiment 3: tool_hang_ph_image (chiunet)"
+# echo "---------------------------------------------------"
+# python eval_manifold_success_sorted.py \
+#     hydra/job_logging=disabled \
+#     --config-name main \
+#     task=tool_hang_ph_image \
+#     network=chiunet \
+#     -- \
+#     --mip_model_path ${CHECKPOINT_DIR}/tool_hang_ph_image_mip_chiunet_256_seed0_success60.pt \
+#     --flow_model_path ${CHECKPOINT_DIR}/tool_hang_ph_image_flow_chiunet_256_seed0_success41.pt \
+#     ${COMMON_ARGS} \
+#     --output_dir ${OUTPUT_BASE}/tool_hang_ph_image_chiunet
+# echo ""
 
 # # Experiment 4: lift_ph_image with chitransformer (only flow available)
 # echo "Experiment 4: lift_ph_image (chitransformer, flow only)"

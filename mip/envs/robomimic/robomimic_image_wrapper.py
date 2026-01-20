@@ -95,16 +95,21 @@ class RobomimicImageWrapper(gym.Env):
                     and "robot0_eye_in_hand" in raw_obs
                 ):
                     obs[key] = raw_obs["robot0_eye_in_hand"]
+                elif (
+                    key == "robot1_eye_in_hand_image"
+                    and "robot1_eye_in_hand" in raw_obs
+                ):
+                    obs[key] = raw_obs["robot1_eye_in_hand"]
                 else:
                     logger.warning(
                         f"Warning: Observation key '{key}' (mapped to '{env_key}') not found in raw observations. Available keys: {list(raw_obs.keys())}"
                     )
                     # For missing keys, create a zero array matching expected shape
-                    if key in self.observation_space:
-                        obs[key] = np.zeros(
-                            self.observation_space[key].shape,
-                            dtype=self.observation_space[key].dtype,
-                        )
+                    # This handles cases like shouldercamera0_image which may be in dataset but not in environment
+                    obs[key] = np.zeros(
+                        self.observation_space[key].shape,
+                        dtype=self.observation_space[key].dtype,
+                    )
             else:
                 obs[key] = raw_obs[env_key]
         return obs
