@@ -105,6 +105,7 @@ def manifold_adherence_normalized(
       - r_eff: effective rank used (r)
       - projection: projected vector P(a)
     """
+    # print("computing manifold adherence normalized")
     if A.ndim != 2:
         raise ValueError(f"A must be 2D [d,k], got {A.shape}")
     d, k = A.shape

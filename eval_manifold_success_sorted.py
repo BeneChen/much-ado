@@ -214,6 +214,7 @@ def compute_trajectory_manifold_adherence(
     trajectory_actions: np.ndarray,
     expert_actions: np.ndarray,
     k: int = 10,
+    t_range: Tuple[int, int] = (10, 50),
 ) -> float:
     """Compute average manifold adherence for a trajectory."""
     if len(trajectory_actions) == 0:
@@ -240,8 +241,10 @@ def compute_trajectory_manifold_adherence(
         except Exception as e:
             loguru.logger.warning(f"Error computing manifold adherence: {e}")
             continue
-
-    return np.mean(off_manifold_norms) if off_manifold_norms else np.nan
+    if off_manifold_norms and len(off_manifold_norms) < t_range[1]:
+        loguru.logger.warning(f"Not enough timesteps to compute manifold adherence for t_range {t_range}")
+        return np.nan
+    return np.mean(off_manifold_norms[t_range[0]:t_range[1]])
 
 
 def run_trajectory_evaluation(

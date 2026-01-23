@@ -51,21 +51,72 @@ def get_dataset_factory(config: Config):
         return make_dataset
 
 
-def extract_expert_actions(dataset, num_samples: int = 1000) -> np.ndarray:
+def extract_expert_actions(dataset, config=None, num_samples: int = 1000) -> np.ndarray:
     """Extract expert actions from dataset for manifold computation."""
     replay_buffer = dataset.replay_buffer
     n_samples = min(num_samples, replay_buffer.n_steps)
     indices = np.random.choice(replay_buffer.n_steps, n_samples, replace=False)
 
     actions = replay_buffer["action"][indices]
+    loguru.logger.info(f"Raw actions from dataset: shape {actions.shape}")
 
+    # Get act_dim and horizon from config if available
+    act_dim = None
+    horizon = None
+    if config is not None:
+        act_dim = getattr(config.task, "act_dim", None)
+        horizon = getattr(config.task, "horizon", None)
+        loguru.logger.info(f"From config: act_dim={act_dim}, horizon={horizon}")
+
+    # Handle different action shapes
     if actions.ndim == 3:
+        # (n_samples, horizon, act_dim) -> (n_samples, act_dim) using first action
         actions = actions[:, 0, :]
+        loguru.logger.info(f"After extracting first action from 3D: shape {actions.shape}")
     elif actions.ndim == 2:
-        pass
+        # Check if it's (n_samples, act_dim) or (n_samples, horizon) or (n_samples, horizon*act_dim)
+        second_dim = actions.shape[1]
+
+        if act_dim is not None and horizon is not None:
+            # We know the expected dimensions
+            if second_dim == act_dim:
+                # Already correct shape (n_samples, act_dim)
+                loguru.logger.info(f"2D actions already correct: shape {actions.shape}")
+            elif second_dim == horizon:
+                # This is (n_samples, horizon) - we need act_dim, but we only have horizon
+                # This shouldn't happen, but if it does, we can't extract act_dim
+                loguru.logger.error(
+                    f"Unexpected: actions shape is (n_samples, horizon={horizon}), "
+                    f"but we need act_dim={act_dim}. Cannot extract single action."
+                )
+                raise ValueError(f"Cannot extract act_dim from actions with shape {actions.shape}")
+            elif second_dim == horizon * act_dim:
+                # Flattened: (n_samples, horizon*act_dim) -> reshape -> (n_samples, horizon, act_dim) -> (n_samples, act_dim)
+                actions = actions.reshape(n_samples, horizon, act_dim)[:, 0, :]
+                loguru.logger.info(f"Reshaped flattened actions: shape {actions.shape}")
+            else:
+                # Unknown shape, try to infer
+                loguru.logger.warning(
+                    f"Unknown 2D action shape: {actions.shape}, "
+                    f"expected act_dim={act_dim} or horizon*act_dim={horizon*act_dim if horizon else 'unknown'}"
+                )
+                # If second_dim matches act_dim, use as-is
+                if act_dim is not None and second_dim == act_dim:
+                    pass
+                else:
+                    loguru.logger.warning(f"Using actions as-is, may cause dimension mismatch")
+        else:
+            # No config info, try to infer
+            if second_dim > 20:  # Likely flattened (horizon * act_dim)
+                loguru.logger.warning(
+                    f"Actions appear flattened: shape {actions.shape}. "
+                    f"Cannot reshape without act_dim and horizon from config."
+                )
+            loguru.logger.info(f"Using 2D actions as-is: shape {actions.shape}")
     else:
         raise ValueError(f"Unexpected action shape: {actions.shape}")
 
+    loguru.logger.info(f"Final expert_actions shape: {actions.shape}")
     return actions
 
 
@@ -77,6 +128,41 @@ def compute_timestep_manifold_adherence(
     """Compute manifold adherence for a single action."""
     if action.ndim > 1:
         action = action.flatten()
+
+    # Ensure action has the same dimension as expert_actions
+    action_dim = action.shape[0]
+    if expert_actions.ndim == 2:
+        expert_dim = expert_actions.shape[1]
+    else:
+        expert_dim = expert_actions.shape[0] if expert_actions.ndim == 1 else expert_actions.shape[-1]
+
+    if action_dim != expert_dim:
+        # loguru.logger.warning(
+        #     f"Action dimension mismatch: action has {action_dim} dims, "
+        #     f"expert_actions has {expert_dim} dims. "
+        #     f"Action shape: {action.shape}, Expert shape: {expert_actions.shape}"
+        # )
+        # Try to fix: if expert_actions has more dimensions, truncate to match action_dim
+        if expert_actions.ndim == 2 and expert_dim > action_dim:
+            # Take first action_dim columns from all samples
+            expert_actions = expert_actions[:, :action_dim]
+            # loguru.logger.info(f"Truncated expert_actions to shape: {expert_actions.shape}")
+        elif expert_actions.ndim == 2 and expert_dim < action_dim:
+            # Pad action to match expert_dim
+            action = action[:expert_dim]
+            loguru.logger.info(f"Truncated action to shape: {action.shape}")
+        else:
+            loguru.logger.error(
+                f"Cannot fix dimension mismatch. Action: {action.shape}, Expert: {expert_actions.shape}"
+            )
+            return np.nan
+
+    # Ensure expert_actions is 2D for NearestNeighbors
+    if expert_actions.ndim == 1:
+        expert_actions = expert_actions.reshape(-1, 1)
+    elif expert_actions.ndim != 2:
+        loguru.logger.error(f"expert_actions must be 2D, got shape: {expert_actions.shape}")
+        return np.nan
 
     action_reshaped = action.reshape(1, -1)
     nbrs = NearestNeighbors(n_neighbors=k, algorithm="auto", metric="euclidean")
@@ -121,6 +207,7 @@ def run_trajectory_with_manifold(
     noise_scale: float = 0.1,
 ) -> List[Dict]:
     """Run trajectories and compute manifold adherence at each time step."""
+    """Run trajectories and compute manifold adherence at each time step."""
     agent.eval()
 
     trajectories = []
@@ -155,14 +242,14 @@ def run_trajectory_with_manifold(
                 obs_dict = {"state": obs_tensor}
             else:
                 obs_dict = {}
-                for k in obs:
-                    obs_normalized = dataset.normalizer["obs"][k].normalize(
-                        obs[k].astype(np.float32)
+                for o in obs:
+                    obs_normalized = dataset.normalizer["obs"][o].normalize(
+                        obs[o].astype(np.float32)
                     )
                     obs_tensor = torch.tensor(
                         obs_normalized, device=config.optimization.device, dtype=torch.float32
                     )
-                    obs_dict[k] = obs_tensor
+                    obs_dict[o] = obs_tensor
 
             # Sample action
             act_0 = torch.randn(
@@ -191,7 +278,19 @@ def run_trajectory_with_manifold(
             for i in range(num_envs):
                 if expert_actions is not None:
                     # Use first action in the sequence
-                    action_at_timestep = act[i, 0, :] if act.ndim == 3 else act[i, :]
+                    if act.ndim == 3:
+                        # (num_envs, act_steps, act_dim) -> (act_dim,)
+                        action_at_timestep = act[i, 0, :]
+                    elif act.ndim == 2:
+                        # (num_envs, act_dim) -> (act_dim,)
+                        action_at_timestep = act[i, :]
+                    else:
+                        loguru.logger.warning(f"Unexpected act shape: {act.shape}, using flatten")
+                        action_at_timestep = act[i].flatten()
+
+                    # Ensure action is 1D
+                    if action_at_timestep.ndim > 1:
+                        action_at_timestep = action_at_timestep.flatten()
                     manifold_loss = compute_timestep_manifold_adherence(
                         action_at_timestep, expert_actions, k=k
                     )
@@ -309,7 +408,7 @@ def main_impl(config: Config, args):
 
     # Extract expert actions
     loguru.logger.info("Extracting expert actions...")
-    expert_actions = extract_expert_actions(dataset, num_samples=args.num_expert_samples)
+    expert_actions = extract_expert_actions(dataset, config=config, num_samples=args.num_expert_samples)
     loguru.logger.info(f"Extracted {len(expert_actions)} expert actions")
 
     # Setup environment
@@ -361,6 +460,7 @@ def main_impl(config: Config, args):
             use_ood_perturbation=True,
             noise_scale=args.noise_scale,
         )
+        print(len(trajectories_no_ood), len(trajectories_with_ood))
 
         # Plot
         plot_path_no_ood = output_dir / f"timestep_manifold_{policy_name.lower()}_no_ood.png"

@@ -1,0 +1,365 @@
+{
+  "sample_sizes": [
+    100,
+    500,
+    1000,
+    2000,
+    5000,
+    10000,
+    20000
+  ],
+  "dataset_size": 95962,
+  "test_actions_count": 200,
+  "results": {
+    "100": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.00043045754941843135,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.004161462562915403,
+          "std_loss": 0.01027067346796484,
+          "extract_time": 0.002089262008666992,
+          "mean_compute_time": 0.0007147789001464844,
+          "total_compute_time": 0.14295578002929688
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.003498040270333149,
+          "std_loss": 0.007716606756569052,
+          "extract_time": 0.0020689964294433594,
+          "mean_compute_time": 0.0006859099864959717,
+          "total_compute_time": 0.13718199729919434
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.0038672219392174158,
+          "std_loss": 0.00556313577610822,
+          "extract_time": 0.0020570755004882812,
+          "mean_compute_time": 0.0006983804702758789,
+          "total_compute_time": 0.13967609405517578
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.004807913291342629,
+          "std_loss": 0.014571186386196313,
+          "extract_time": 0.002040863037109375,
+          "mean_compute_time": 0.0006788325309753418,
+          "total_compute_time": 0.13576650619506836
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.003996506356870668,
+          "std_loss": 0.0055816950924722575,
+          "extract_time": 0.002044677734375,
+          "mean_compute_time": 0.0006686604022979736,
+          "total_compute_time": 0.13373208045959473
+        }
+      ],
+      "mean_loss_across_seeds": 0.004066228884135853,
+      "mean_compute_time": 0.0006893124580383301,
+      "total_time": 0.137862491607666
+    },
+    "500": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.0004299568710338839,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0035707330603509035,
+          "std_loss": 0.01440487721460939,
+          "extract_time": 0.0020933151245117188,
+          "mean_compute_time": 0.0009504234790802001,
+          "total_compute_time": 0.19008469581604004
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.0037103510669112437,
+          "std_loss": 0.01231852482765271,
+          "extract_time": 0.00205230712890625,
+          "mean_compute_time": 0.0009011185169219971,
+          "total_compute_time": 0.18022370338439941
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.002524938586557255,
+          "std_loss": 0.004769603816442189,
+          "extract_time": 0.002062559127807617,
+          "mean_compute_time": 0.0008999061584472656,
+          "total_compute_time": 0.17998123168945312
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.003102641358436813,
+          "std_loss": 0.011185051149092915,
+          "extract_time": 0.0020689964294433594,
+          "mean_compute_time": 0.0008910083770751953,
+          "total_compute_time": 0.17820167541503906
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.0029439287183595296,
+          "std_loss": 0.007795244551770276,
+          "extract_time": 0.0020554065704345703,
+          "mean_compute_time": 0.0008832502365112304,
+          "total_compute_time": 0.1766500473022461
+        }
+      ],
+      "mean_loss_across_seeds": 0.003170518558123149,
+      "mean_compute_time": 0.0009051413536071777,
+      "total_time": 0.18102827072143554
+    },
+    "1000": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.00034824253004526453,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0031551467367353326,
+          "std_loss": 0.011053527185679746,
+          "extract_time": 0.002161264419555664,
+          "mean_compute_time": 0.0013256478309631348,
+          "total_compute_time": 0.26512956619262695
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.002664434261741917,
+          "std_loss": 0.010717610646498607,
+          "extract_time": 0.002078533172607422,
+          "mean_compute_time": 0.0012066423892974853,
+          "total_compute_time": 0.24132847785949707
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.0020957831700798126,
+          "std_loss": 0.0032264590064166585,
+          "extract_time": 0.002048969268798828,
+          "mean_compute_time": 0.0012146735191345215,
+          "total_compute_time": 0.2429347038269043
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.0027584676224478243,
+          "std_loss": 0.009521017483769689,
+          "extract_time": 0.002068758010864258,
+          "mean_compute_time": 0.0012177157402038575,
+          "total_compute_time": 0.24354314804077148
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.0024640564165383694,
+          "std_loss": 0.008515238202618762,
+          "extract_time": 0.0020384788513183594,
+          "mean_compute_time": 0.0012606310844421387,
+          "total_compute_time": 0.25212621688842773
+        }
+      ],
+      "mean_loss_across_seeds": 0.002627577641508651,
+      "mean_compute_time": 0.0012450621128082275,
+      "total_time": 0.24901242256164552
+    },
+    "2000": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.0002569809896119737,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0025120491168672742,
+          "std_loss": 0.009897930848991187,
+          "extract_time": 0.002105712890625,
+          "mean_compute_time": 0.001858288049697876,
+          "total_compute_time": 0.3716576099395752
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.0021591267419444195,
+          "std_loss": 0.009201339776271312,
+          "extract_time": 0.0021054744720458984,
+          "mean_compute_time": 0.002107893228530884,
+          "total_compute_time": 0.42157864570617676
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.0018572069876063324,
+          "std_loss": 0.0032881843284972585,
+          "extract_time": 0.002104520797729492,
+          "mean_compute_time": 0.0019622719287872314,
+          "total_compute_time": 0.3924543857574463
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.0018425718525395497,
+          "std_loss": 0.00343808815603107,
+          "extract_time": 0.0021088123321533203,
+          "mean_compute_time": 0.001916060447692871,
+          "total_compute_time": 0.3832120895385742
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.0022924538099687196,
+          "std_loss": 0.010208208059391561,
+          "extract_time": 0.002126455307006836,
+          "mean_compute_time": 0.0019759869575500487,
+          "total_compute_time": 0.39519739151000977
+        }
+      ],
+      "mean_loss_across_seeds": 0.0021326817017852592,
+      "mean_compute_time": 0.001964100122451782,
+      "total_time": 0.39282002449035647
+    },
+    "5000": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.00020976268996465464,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0017144001393171492,
+          "std_loss": 0.002888853738136035,
+          "extract_time": 0.002352476119995117,
+          "mean_compute_time": 0.004517608880996704,
+          "total_compute_time": 0.9035217761993408
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.001521747605265773,
+          "std_loss": 0.0029623451346658734,
+          "extract_time": 0.0022552013397216797,
+          "mean_compute_time": 0.004066774845123291,
+          "total_compute_time": 0.8133549690246582
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.001409910036054498,
+          "std_loss": 0.0030467357351246344,
+          "extract_time": 0.0022499561309814453,
+          "mean_compute_time": 0.004260232448577881,
+          "total_compute_time": 0.8520464897155762
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.0018807430436891081,
+          "std_loss": 0.004369369410679767,
+          "extract_time": 0.0022668838500976562,
+          "mean_compute_time": 0.004182616472244263,
+          "total_compute_time": 0.8365232944488525
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.001966849170421483,
+          "std_loss": 0.005014065204614622,
+          "extract_time": 0.0022819042205810547,
+          "mean_compute_time": 0.004112776517868042,
+          "total_compute_time": 0.8225553035736084
+        }
+      ],
+      "mean_loss_across_seeds": 0.0016987299989496025,
+      "mean_compute_time": 0.0042280018329620365,
+      "total_time": 0.8456003665924072
+    },
+    "10000": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.00011150140598668886,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0014444596804423782,
+          "std_loss": 0.002695173255515989,
+          "extract_time": 0.002672910690307617,
+          "mean_compute_time": 0.008479952812194824,
+          "total_compute_time": 1.6959905624389648
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.0012457525767786137,
+          "std_loss": 0.0022717553566344614,
+          "extract_time": 0.0024983882904052734,
+          "mean_compute_time": 0.008293155431747436,
+          "total_compute_time": 1.6586310863494873
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.0012366654358675077,
+          "std_loss": 0.0030700586567668337,
+          "extract_time": 0.0024476051330566406,
+          "mean_compute_time": 0.008364632129669189,
+          "total_compute_time": 1.672926425933838
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.001425356049135189,
+          "std_loss": 0.0022306866915240008,
+          "extract_time": 0.0025696754455566406,
+          "mean_compute_time": 0.00833503007888794,
+          "total_compute_time": 1.667006015777588
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.001512771798970789,
+          "std_loss": 0.0033954631206436427,
+          "extract_time": 0.0024785995483398438,
+          "mean_compute_time": 0.008245266675949096,
+          "total_compute_time": 1.6490533351898193
+        }
+      ],
+      "mean_loss_across_seeds": 0.0013730011082388955,
+      "mean_compute_time": 0.008343607425689698,
+      "total_time": 1.6687214851379395
+    },
+    "20000": {
+      "manifold_losses": [],
+      "computation_times": [],
+      "stability_across_seeds": 0.00011482386866547174,
+      "seed_results": [
+        {
+          "seed": 0,
+          "mean_loss": 0.0011444975199151487,
+          "std_loss": 0.002234287030838972,
+          "extract_time": 0.0030832290649414062,
+          "mean_compute_time": 0.017115292549133302,
+          "total_compute_time": 3.42305850982666
+        },
+        {
+          "seed": 1,
+          "mean_loss": 0.0009748047093216883,
+          "std_loss": 0.0016885578149687683,
+          "extract_time": 0.0030193328857421875,
+          "mean_compute_time": 0.017541135549545287,
+          "total_compute_time": 3.5082271099090576
+        },
+        {
+          "seed": 2,
+          "mean_loss": 0.0011261815180455415,
+          "std_loss": 0.0043582554391067355,
+          "extract_time": 0.0028951168060302734,
+          "mean_compute_time": 0.017132563591003416,
+          "total_compute_time": 3.4265127182006836
+        },
+        {
+          "seed": 3,
+          "mean_loss": 0.0011292754341593535,
+          "std_loss": 0.0022390893579139538,
+          "extract_time": 0.0029637813568115234,
+          "mean_compute_time": 0.017503938674926757,
+          "total_compute_time": 3.5007877349853516
+        },
+        {
+          "seed": 4,
+          "mean_loss": 0.0013357782755383596,
+          "std_loss": 0.0031896828996120325,
+          "extract_time": 0.0029456615447998047,
+          "mean_compute_time": 0.01708324432373047,
+          "total_compute_time": 3.4166488647460938
+        }
+      ],
+      "mean_loss_across_seeds": 0.0011421074913960183,
+      "mean_compute_time": 0.017275234937667847,
+      "total_time": 3.4550469875335694
+    }
+  }
+}
